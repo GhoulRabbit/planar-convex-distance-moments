@@ -1,0 +1,599 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathsf U}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\hypersetup{pdftitle={All distance moments inside and on the boundary of planar convex bodies},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries All distance moments inside and on the boundary\\ of planar convex bodies\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove the planar case of Lotnikov's all-moments extension of the
+Zaporozhets--Tarasov conjecture, answering the first question in
+Section 6 of Kukushkin. For every planar convex body and every real
+$p\ge1$, the $p$th moment of the distance between two independent
+uniform boundary points strictly exceeds its interior counterpart.
+In fact this comparison holds in every projection for every increasing
+convex cost, with strict inequality for each positive-part cost below
+the width. We prove a one-dimensional convex-order theorem for
+monotone endpoint laws. A weighted covariance bound controls the
+occupation law, while a comparison for nested intervals reduces the
+endpoint estimate to an inequality in four variables. A finite
+integer certificate proves that inequality.
+
+\section{Projected differences and distance moments}
+
+Let $K\subset\R^2$ be compact and convex with nonempty interior.
+Write $I,I'$ for independent points uniform in $K$ with respect to
+area and $B,B'$ for independent points uniform on $\partial K$ with
+respect to arclength. The question of Zaporozhets and Tarasov compares
+the means of the Euclidean distances $|I-I'|$ and $|B-B'|$.
+Lotnikov \cite[Conjecture 2]{L} asked for the comparison of all real
+moments of order at least one. In dimensions at least three the
+inequality can fail at every such order, even for centrally symmetric
+bodies \cite{L}. In the plane Kukushkin \cite{K} and Shen \cite{S}
+proved the first-moment comparison. Shen also proved the second.
+Kukushkin \cite[Section 6]{K} singled out the remaining planar
+all-moments problem.
+
+\begin{theorem}\label{main}
+For every planar convex body $K$ and every real $p\ge1$,
+\[
+ \E |I-I'|^p < \E |B-B'|^p.
+\]
+More precisely, fix a unit vector $v$ and let $w$ be the width of $K$
+in direction $v$. For every $0\le t<w$,
+\begin{equation}\label{stop}
+ \E\big(|\langle I-I',v\rangle|-t\big)_+
+ <
+ \E\big(|\langle B-B',v\rangle|-t\big)_+,
+\end{equation}
+where $s_+=\max(s,0)$. For $t\ge w$ both sides vanish.
+\end{theorem}
+
+Thus the signed projected differences are ordered in convex order.
+Indeed both
+differences have symmetric laws, so the even part of a convex function
+suffices. Its restriction to the nonnegative half-line is increasing
+and convex. Continuous increasing convex functions on $[0,w]$ are
+uniform limits of
+constants plus nonnegative linear combinations of $(s-t)_+$, $t\ge0$,
+by piecewise linear interpolation. A finite increasing convex function
+defined only on $[0,w]$ may also have an upward jump at $w$. That
+term preserves the comparison since the interior projected distance
+has no atom at $w$. For $p>1$ strict comparison of the
+projected moments follows directly from
+\[
+ s^p=p(p-1)\int_0^s (s-t)t^{p-2}\dd t\qquad(s\ge0).
+\]
+Averaging over $v$ then gives the Euclidean statement, since the
+average of $|\langle z,v\rangle|^p$ is a positive multiple of $|z|^p$.
+The factor one is optimal even at a fixed $p$. In rectangles
+$[0,1]\times[0,\varepsilon]$ the laws of $I$ and $B$ both converge
+to the uniform law on the unit segment as $\varepsilon\downarrow0$.
+
+Lotnikov \cite{L} treated all powers for centrally symmetric
+planar bodies and sufficiently large powers for each fixed planar body.
+Tokmachev \cite{T} obtained the all-powers comparison for coincident
+area and boundary centroids by convex order of the individual points.
+The manuscript \cite{M} proves the projected positive-part comparison
+for triangles and tetrahedra.
+Here the two centroids may differ, so the individual points need not
+be comparable in convex order.
+
+The first moment has a special representation. If $P$ is the
+distribution function of a law on $[0,1]$, the mean distance of two
+independent samples equals $2\int_0^1P(s)(1-P(s))\dd s$. At threshold
+$t>0$ the second factor becomes $1-P(s+t)$. The quadratic remainder
+after expansion around the uniform law thus involves two different
+arguments and can change sign. We control this shift by dividing the
+distribution-function error by $s(1-s)$ before applying a covariance
+inequality. The resulting bound is linear in a mixture of triangular
+densities. The endpoint law uses the same mixing measures with
+different weights. Section~\ref{endpoints} handles this mismatch.
+
+\section{Monotone endpoint laws}
+
+For $0\le d\le1$ let $L_d$ be uniform on $[0,1-d]$ and $R_d$ uniform
+on $[d,1]$, including point masses when $d=1$. For probability laws
+$\alpha,\beta$ on $[0,1]$, form the mixtures
+\[
+ \mu=\int L_d\dd\alpha(d),\qquad
+ \nu=\int R_d\dd\beta(d).
+\]
+Write $\Phi,\Psi$ for their distribution functions, $a,b$ for the
+means of $\alpha,\beta$, and $A=(a+b)/2$. We assume $A>0$. Then
+$\Phi(s)\ge s\ge\Psi(s)$ on $[0,1]$ and
+$\int_0^1(\Phi-\Psi)=\E_\nu X-\E_\mu X=A$. Define the occupation law
+$P$ and the endpoint law $Q$ by
+\begin{equation}\label{pq}
+ \dd P(s)=\frac{\Phi(s)-\Psi(s)}A\dd s,\qquad
+ Q=\tfrac12(\mu+\nu).
+\end{equation}
+We use the same letter for a law and its distribution function when
+it is evaluated at a real argument.
+
+One can see the change of weights directly. Couple $S\sim\mu$ and
+$T\sim\nu$ by applying their quantile functions to a common uniform
+variable. Then $S\le T$ and $\Phi(s)-\Psi(s)$ is the probability
+that $S\le s<T$. To sample $Q$, choose one endpoint of the random
+interval with equal probabilities. To sample $P$, first bias the law
+of the interval by its length and then choose a uniform point in it.
+Convexity compares a uniform point of a fixed interval with its two
+endpoints. The length bias prevents this argument from applying
+directly to \eqref{pq}.
+
+\begin{theorem}\label{endpoint-thm}
+Let $X,X'$ be independent with law $P$ and $Y,Y'$ independent
+with law $Q$. For every $0\le t<1$,
+\[
+ \E (|X-X'|-t)_+ < \E (|Y-Y'|-t)_+ .
+\]
+\end{theorem}
+
+We give the geometric reduction, including the case in which the
+projection of arclength has atoms. The reduction for densities is
+due to Kukushkin \cite{K} and Shen \cite{S}.
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{endpoint-thm}]
+By a similarity normalize the projection to $[0,1]$ along the first
+axis. Write $K=\{(s,y):0\le s\le1,\ g(s)\le y\le f(s)\}$, with $f$
+concave and $g$ convex. Both are continuous up to the endpoints by
+compactness and convexity, hence absolutely continuous. Put
+\[
+ W=f-g,\quad r=\sqrt{1+f'^2}+\sqrt{1+g'^2},\quad
+ \ell=W(0)+W(1)+\int_0^1r(s)\dd s.
+\]
+Here $\ell$ is the perimeter. Define
+\[
+ \dd\mu=\frac{r+W'}{\ell}\dd s+\frac{2W(0)}\ell\dd\delta_0,\qquad
+ \dd\nu=\frac{r-W'}{\ell}\dd s+\frac{2W(1)}\ell\dd\delta_1 .
+\]
+Both have mass one. The density of the first law is nonincreasing
+because $\sqrt{1+u^2}+u$ is increasing and $\sqrt{1+u^2}-u$ is
+decreasing. The density of the second is nondecreasing.
+Any nonincreasing density $v$ on $(0,1)$ is a mixture of densities
+uniform on $[0,s]$. Indeed, take the mixing measure
+$-s\dd v(s)+v(1-)\dd\delta_1(s)$ on $(0,1]$ and integrate the
+uniform densities to recover $v$ almost everywhere. Tonelli's theorem
+gives the correct mass. Reflection handles the second law, and the
+atoms enter through $d=1$.
+
+Now $\Phi(s)-\Psi(s)=2W(s)/\ell$ for $0<s<1$. Hence $P$ in
+\eqref{pq} is projected area measure and $Q$ is projected arclength
+measure, both normalized. Theorem~\ref{endpoint-thm} gives
+\eqref{stop} on undoing the similarity. The moment comparison follows
+as above.
+\end{proof}
+
+\section{A bound for concave densities}
+
+Fix $h=1-t\in(0,1]$ and set
+\[
+ \D(F,G)=\frac3{h^3}\E (|X-Y|-(1-h))_+,\qquad
+ \D(F)=\D(F,F),
+\]
+for independent $X,Y$ with laws $F,G$. Write $\U$ for the uniform
+law on $[0,1]$. For $w=s+1-h$ we have
+\begin{equation}\label{shift}
+ \D(F)=\frac6{h^3}\int_0^h F(s)(1-F(w))\dd s,\qquad \D(\U)=1.
+\end{equation}
+Indeed the length of the set of $s$ such that $X\le s$ and $w<Y$
+is $(Y-X-1+h)_+$. Symmetry gives \eqref{shift}, including for laws
+with atoms. We abbreviate $(6/h^3)\int_0^h f(s)\dd s$ by $[f]$.
+
+Let $T_c$ be the probability law with triangular density
+\[
+ 2\min\{s/c,(1-s)/(1-c)\},\quad 0<s<1,
+\]
+using its limits at $c=0,1$. The contribution of $L_d$ to $\Phi-s$
+is $d/2$ times the density of $T_{1-d}$, and $s-\Psi$ has the
+reflected description. Thus
+\begin{equation}\label{mix}
+ P=\frac1{a+b}\left(\int d\,T_{1-d}\dd\alpha(d)
+                         +\int d\,T_d\dd\beta(d)\right).
+\end{equation}
+Put $\omega(s)=s(1-s)$ and
+\[
+ W_*=[\omega(s)\omega(w)]=1-h+h^2/5 .
+\]
+For $0<d<1$ set
+\begin{align}
+ A_j(d)&=h^j-(h-d)_+^j-(h-1+d)_+^j,\nonumber\\
+ R(d)&=2-\frac{A_4(d)}{2h^3d(1-d)},\qquad
+ J(d)=R(d)-h+\frac{A_5(d)}{5h^3d(1-d)},\label{RJ}\\
+ C(d)&=R(d)-\frac{J(d)^2}{4W_*},\qquad H(d)=d C(d).\nonumber
+\end{align}
+The continuous endpoint values of $R,J,C,H$ are all zero. The next
+lemma explains these functions and the term involving $J^2$.
+
+\begin{lemma}\label{area}
+For any probability mixture $F=\int T_d\dd\pi(d)$,
+\[
+ \D(F)\le 1-\int C(d)\dd\pi(d).
+\]
+The inequality is strict if $\pi((0,1))>0$.
+\end{lemma}
+
+\begin{proof}
+Write $e(s)=F(s)-s$, $e_d(s)=T_d(s)-s$. The ratio
+\[
+ \frac{e_d(s)}{\omega(s)}=
+ \begin{cases}
+ (s-d)/(d(1-s)),&s\le d,\\
+ (s-d)/((1-d)s),&s>d
+ \end{cases}
+ \qquad(0<s<1)
+\]
+is increasing, strictly so when $0<d<1$, and bounded in absolute
+value by one. Consequently $e/\omega$ is increasing as well.
+Applying Chebyshev's integral inequality to the ratios at $s$ and
+$w$ with probability weight $\omega(s)\omega(w)/W_*$ relative to
+the brackets yields
+\begin{align*}
+ [e(s)e(w)]
+ &\ge \frac{[e(s)\omega(w)]\,[e(w)\omega(s)]}{W_*}\\
+ &\ge -\frac{[e(w)\omega(s)-e(s)\omega(w)]^2}{4W_*}.
+\end{align*}
+The first step is strict if $\pi((0,1))>0$, since both ratios are
+then strictly increasing on a nondegenerate interval. For example,
+the covariance equals half the expectation of the product of the
+two differences at independent samples.
+
+Expanding \eqref{shift} gives
+\[
+ \D(F)=1- [s e(w)-(1-w)e(s)]-[e(s)e(w)] .
+\]
+For a single triangle the two linear expressions are
+\[
+ [s e_d(w)-(1-w)e_d(s)]=R(d),\qquad
+ [e_d(w)\omega(s)-e_d(s)\omega(w)]=J(d).
+\]
+To see this, reflect $s$ to $h-s$ in the terms involving $e_d(w)$.
+The common difference $e_d(1-s)-e_d(s)$ is
+\[
+ 2s-\frac{s^2-(s-d)_+^2-(s-1+d)_+^2}{d(1-d)}.
+\]
+Its weights in the two brackets are respectively $h-s$ and
+$(h-s)(1-h+s)$. Substitution of
+\[
+ \int_0^h(h-s)(s-b)_+^2\dd s=\frac{(h-b)_+^4}{12},\qquad
+ \int_0^h(h-s)^2(s-b)_+^2\dd s=\frac{(h-b)_+^5}{30}
+\]
+for $b\ge0$ gives \eqref{RJ}. For the endpoint triangles,
+$e_0=\omega$ and $e_1=-\omega$, giving zero in both expressions.
+These integral formulas give continuity, and also $C(1-d)=C(d)$.
+Finally apply $(\int J\dd\pi)^2\le\int J^2\dd\pi$ in the covariance
+bound to obtain the claim.
+\end{proof}
+
+By \eqref{mix} we now have
+\begin{equation}\label{Pbound}
+ \D(P)\le1-\frac{\int H\dd\alpha+\int H\dd\beta}{a+b}.
+\end{equation}
+The endpoint law must be estimated with precisely the same weights.
+
+\section{The endpoint estimate for nested intervals}\label{endpoints}
+
+For $x,y\in[0,1]$ write
+\[
+ f(x,y)=1-\D(L_x,L_y),\quad g(x,y)=1-\D(L_x,R_y),\quad
+ k(x)=f(x,x).
+\]
+Reflection shows that $g$ is symmetric. Put
+\[
+ \Delta(x,y)=k(x)+k(y)-2 f(x,y).
+\]
+The discrepancy $\Delta$ has a useful monotonicity. With $F_x$ the
+distribution function of $L_x$, polarizing \eqref{shift} gives
+\begin{equation}\label{nested}
+ \Delta(x,y)=[(F_x(s)-F_y(s))(F_x(w)-F_y(w))].
+\end{equation}
+Since $F_x$ increases pointwise in $x$, this is nonnegative and
+increases under enlargement of the interval with endpoints $x,y$.
+
+\begin{lemma}\label{reduce}
+Let $X,Y$ be independent with the same law on $[0,1]$, of mean $a$.
+Set
+\[
+ U(x,y)=\tfrac12\big(x k(y)+y k(x)-\min(x,y)\Delta(x,y)\big).
+\]
+Then $a\,\E f(X,Y)\le \E U(X,Y)$.
+\end{lemma}
+
+\begin{proof}
+For a third independent sample $Z$, we need
+\[
+ \E Z\Delta(X,Y)\ge \E\min(X,Y)\Delta(X,Y).
+\]
+Sum the difference over the three cyclic choices of the distinguished
+sample. At ordered values $x\le y\le z$, this sum is
+\[
+ (y-x)\big(\Delta(x,z)-\Delta(y,z)\big)+(z-x)\Delta(x,y)\ge0
+\]
+by \eqref{nested}. Take expectations, divide by three and use
+$2f(x,y)=k(x)+k(y)-\Delta(x,y)$ to conclude.
+\end{proof}
+
+For $x\le y$, cancellation in the definition gives
+$U(x,y)=x f(x,y)+(y-x)k(x)/2$. This particular allocation of the
+discrepancy will allow the two mixing laws to differ.
+
+\begin{lemma}\label{finite}
+For $0<h\le1$ and $0\le x,y,z\le1$,
+\begin{equation}\label{mixed}
+ \tfrac32(H(x)+H(y))+H(z)
+ \ \ge\ U(x,y)+z f(x,y)+x g(y,z)+y g(x,z).
+\end{equation}
+\end{lemma}
+
+Section~\ref{certificate} proves this scalar inequality by polynomial
+expansion. Two calculations at $h=1$ explain its form. At this
+threshold $H(d)=d^2(1-d)$ and $k(d)=d$. Suppose we had used only
+$\Delta\ge0$ in Lemma~\ref{reduce}, replacing $U(x,y)$ by
+$(xk(y)+yk(x))/2$. At $(x,y,z)=(s,1,0)$ the resulting right side
+of \eqref{mixed} would be $s-s^2$, since $g(1,0)=-1/2$ and
+$g(s,0)=s/2-s^2$. This exceeds the left side for $0<s<2/3$.
+The term retained in the lemma subtracts exactly $s-s^2$.
+
+The coefficients on the left can also be recovered from a limiting
+case. To use \eqref{mixed} in both orientations, we can try weights
+$c,c,4-2c$. At $h=1$ the leading quadratic part of the difference
+near the origin is
+\[
+ c(x^2+y^2)+(4-2c)z^2-2xy-z(x+y),
+\]
+since both $f(x,y)$ and $g(x,y)$ have linear part $(x+y)/2$ by
+\eqref{intervals}. This quadratic vanishes on the positive diagonal.
+For nonnegativity its gradient there must vanish, forcing $c=3/2$.
+
+\begin{proof}[Proof of Theorem~\ref{endpoint-thm}]
+Write $f_{\alpha\alpha}$ for the integral of $f$ with respect to
+$\alpha\otimes\alpha$, and similarly for other subscripts. Put
+$H_\alpha=\int H\dd\alpha$. By independence in the two draws from
+the endpoint mixture,
+\[
+ 4(1-\D(Q))=f_{\alpha\alpha}+f_{\beta\beta}+2g_{\alpha\beta}.
+\]
+Integrate \eqref{mixed} with respect to
+$\alpha\otimes\alpha\otimes\beta$. Lemma~\ref{reduce} gives
+\begin{align*}
+ 3H_\alpha+H_\beta
+ &\ge U_{\alpha\alpha}+b f_{\alpha\alpha}+2a g_{\alpha\beta}\\
+ &\ge (a+b) f_{\alpha\alpha}+2a g_{\alpha\beta}.
+\end{align*}
+Adding the result with $\alpha,\beta$ interchanged yields
+\[
+ \D(Q)\ge1-\frac{H_\alpha+H_\beta}{a+b}\ge\D(P)
+\]
+by \eqref{Pbound}.
+
+If either mixing law charges $(0,1)$, Lemma~\ref{area} makes the
+last inequality strict. Otherwise $P$ is a mixture of $T_0,T_1$,
+so $P(s)-s=c\,\omega(s)$ for some $c\in[-1,1]$. Now
+$\D(P)=1-c^2 W_*$ by \eqref{shift}, whereas $\D(Q)\ge1$.
+If $c=0$, the two mixing laws have the same positive mass $a=b$
+at one. In this case $Q=(1-a)\U+a E$ for
+$E=(\delta_0+\delta_1)/2$. Direct integration gives
+$\D(E,\U)=3/(2h)$ and $\D(E)=3/(2h^2)$, both strictly greater than
+one. This proves strictness in every case.
+\end{proof}
+
+\section{An integer certificate for the scalar inequality}\label{certificate}
+
+We give the polynomial and the subdivision rule so that the finite
+part can be checked independently. The accompanying file
+\texttt{verify.cjs} implements this calculation using integer
+arithmetic. The argument uses only coefficient signs.
+
+\subsection{The interval integrals}
+
+By symmetry take $0\le x\le y\le1$. For $d\in[0,1]$ set
+\[
+ b_d=1-d,\qquad a_d=(h-d)_+,\qquad t_d=(h-1+d)_+ .
+\]
+First assume $0<x,y,z<1$. Integrating over the rectangles defining
+the two uniform laws gives
+\begin{align}
+ k(d)&=1-\frac{a_d^3}{h^3 b_d^2},\nonumber\\
+ f(x,y)&=1-\frac{a_x^3+a_y^3-(h-1+y-x)_+^3}
+                     {2h^3 b_x b_y},\label{intervals}\\
+ g(d,z)&=1-\frac{h^3-t_d^3-t_z^3+(h-d-z)_+^3+
+                              (h-b_d-b_z)_+^3}{2h^3 b_d b_z}
+ \qquad(d=x,y).\nonumber
+\end{align}
+For clarity, if $X,Y$ are uniform on intervals of lengths $u,v$,
+and $m$ is the upper endpoint of the first interval minus the lower
+endpoint of the second minus $1-h$, then
+\[
+ 6uv\,\E(X-Y-1+h)_+
+ =m_+^3-(m-u)_+^3-(m-v)_+^3+(m-u-v)_+^3.
+\]
+This follows by integrating $(m-s-r)_+$ over
+$[0,u]\times[0,v]$. For $L_x,L_y$ the two orders give $m=h-x,h-y$.
+For $L_d,R_z$ they give $m=h-d-z,h$, proving \eqref{intervals}.
+
+\subsection{Polynomial construction}
+
+By the formula for $U$ after Lemma~\ref{reduce}, twice the left
+side of \eqref{mixed} minus twice its right side is
+\begin{align}
+ P_0={}&3H(x)+3H(y)+2H(z)+(x-y)k(x)\nonumber\\
+       &-2(x+z)f(x,y)-2xg(y,z)-2yg(x,z).\label{residual}
+\end{align}
+Let $V=5-5h+h^2$. With $d$ running through $x,y,z$ as three
+separate variables, put
+\[
+ M=80 V h^6\prod_d d b_d^2.
+\]
+This is positive on the domain under consideration. To check the
+clearing of denominators in $P=M P_0$, put
+\begin{align*}
+ Q_d&=2h^3 d b_d,\qquad R_d^*=2 Q_d-A_4(d),\\
+ J_d^*&=5 R_d^*-5h Q_d+2 A_5(d).
+\end{align*}
+Then $R(d)=R_d^*/Q_d$ and $J(d)=J_d^*/(5 Q_d)$, so
+\begin{equation}\label{numerator}
+ M H(d)=\big(20 V Q_d R_d^*-(J_d^*)^2\big)
+            \prod_{e\ne d} e b_e^2 .
+\end{equation}
+Equations \eqref{intervals} and \eqref{numerator} make $P$ a
+piecewise polynomial of total degree at most $18$.
+
+\subsection{Subdivision and coefficients}
+
+\begin{proof}[Proof of Lemma~\ref{finite}]
+Work in homogeneous coordinates $(u,h,x,y,z)$, with the original
+variables in the slice $u=1$. Homogenize $P$ to degree $18$, so
+each positive part of an affine form becomes the positive part of
+its linear homogenization. This is well defined for $u>0$ by
+multiplication of $P(h/u,x/u,y/u,z/u)$ by $u^{18}$.
+
+Start from the twelve simplices corresponding to all orders of
+$h,x,y,z$ with $x\le y$. To generate their ordered rays, start
+each list at $(1,0,0,0,0)$ and switch the last four coordinates
+from zero to one successively in descending order of the variables.
+Thus $y$ is switched before $x$. The successive differences of the
+ordered variables, together with the smallest variable and the gap
+from the largest to one, are the convex coefficients of the point
+in the slice. The signs of $h-d$ are now fixed.
+
+Process the remaining forms in the order displayed below.
+\[
+ \begin{gathered}
+ h+x-u,\quad h+y-u,\quad h+z-u,\quad h+y-u-x,\\
+ h-x-z,\quad h-y-z,\quad h+x+z-2u,\quad h+y+z-2u .
+ \end{gathered}
+\]
+For a form $L$ having both signs on a list of five rays, choose
+the first rays $v_i,v_j$ attaining the smallest and largest values,
+respectively. Divide
+\[
+ L(v_j)v_i-L(v_i)v_j
+\]
+by the greatest common divisor of its coordinates to get a new ray
+$v$. Replace $v_i$ by $v$ in one child and $v_j$ by $v$ in the
+other. The slice point of $v$ lies on the edge joining the two
+slice points, so these children cover the parent. Process the same
+form again on each child. The number of rays on which it is nonzero
+decreases at each such split. A form already of one weak sign keeps
+that sign throughout the remaining subdivisions.
+
+On a final list $v_0,\ldots,v_4$, substitute
+\[
+ (u,h,x,y,z)=\sum_{i=0}^4 \lambda_i v_i,\qquad \lambda_i\ge0.
+\]
+Each positive part is either its linear form or zero. Expand the
+homogenized polynomial in the five $\lambda_i$. These monomial
+coefficients have the same signs as the Bernstein coefficients on
+the simplex, since rescaling individual rays and dividing by the
+multinomial coefficients use only positive factors.
+
+Here are the integer counts obtained by the expansion.
+\[
+\begin{array}{lr}
+ \text{Final lists of rays} &799\\
+ \text{Largest first coordinate of any ray}&16\\
+ \text{Coefficients per list }\binom{22}{4}&7\,315\\
+ \text{Positive coefficients}&5\,353\,515\\
+ \text{Zero coefficients}&491\,170\\
+ \text{Negative coefficients}&0
+\end{array}
+\]
+The following pseudocode summarizes the check.
+The file \texttt{verify.cjs} uses ordinary polynomial convolution,
+storing the first four indices of each monomial since the degree
+determines the fifth. Specifically, the key $i+20j+400k+8000l$
+identifies the term with exponents $(i,j,k,l,n-i-j-k-l)$ in degree
+$n$. Adding keys identifies the product monomial, since the degree
+never exceeds $18$. All polynomial coefficients use arbitrary-precision
+integers. The ray operations use small integers. At each step the
+code checks that $u\le16$ and that the other coordinates lie between
+zero and $u$. Each cut has coefficient sum in absolute value at most
+five, so even before division by the greatest common divisor, a new
+coordinate is at most $2\cdot80\cdot16$. Running
+\texttt{node verify.cjs} requires no external packages.
+\begin{quote}\small
+\begin{verbatim}
+for each descending order with y before x
+    generate the five rays
+    for each final list after the eight cuts
+        form u,h,x,y,z as linear polynomials in lambda
+        replace positive parts according to the coefficient signs
+        clear denominators and form the degree-18 polynomial
+        check every coefficient is nonnegative
+        count positive and zero entries
+\end{verbatim}
+\end{quote}
+Thus $P\ge0$ on every list. Dividing by $M$ proves \eqref{mixed}
+for interior parameters. For fixed $h>0$ all entries in
+\eqref{mixed} extend continuously by their integral definitions,
+including the interval laws of zero length. This proves the endpoint
+cases and completes the proof.
+\end{proof}
+
+\Needspace{24\baselineskip}
+\section*{Acknowledgment}
+I asked Astra, an AI assistant from OpenAI, to select and solve
+substantial open problems from the current literature. I left the
+choice of this problem and the method to Astra. Astra identified
+the planar all-moments question, developed the proof, implemented
+and ran the integer verification, checked the literature and
+drafted the manuscript.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2bp}
+\setlength{\parsep}{0pt}
+\raggedright
+
+\bibitem{K}
+M. Kukushkin,
+The Zaporozhets--Tarasov inequality for an arbitrary planar convex body,
+\arxiv{2608.14833}, 2026.
+
+\bibitem{L}
+A. S. Lotnikov,
+Mean distance between points inside and on the boundary of a convex body,
+\arxiv{2608.14848}, 2026.
+
+\bibitem{M}
+\texttt{mxym},
+Boundary versus interior distances on simplices: a dimension threshold,
+\href{https://github.com/mxym/math/blob/7ce754e3a66199250aa7f666e26e4bbd5bcc5944/research/simplex-boundary-interior-distance-moments/SIMPLEX.md}{GitHub manuscript},
+\href{https://github.com/mxym/math/pull/244}{\texttt{mxym/math} pull request 244},
+19 November 2026.
+
+\bibitem{S}
+E. Shen,
+The Zaporozhets--Tarasov conjecture on mean distances,
+\arxiv{2608.06470v4}, 2026.
+
+\bibitem{T}
+A. S. Tokmachev,
+Inequalities for convex functions of random points inside and on the
+boundary of convex bodies,
+\arxiv{2607.08869}, 2026.
+\end{thebibliography}
+\end{document}

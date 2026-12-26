@@ -1,0 +1,6 @@
+Final lists: 799
+Largest ray height: 16
+Total coefficients: 5844685
+Positive: 5353515
+Zero: 491170
+Negative: 0
